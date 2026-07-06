@@ -1,0 +1,138 @@
+┏━(Message from Kali developers)
+┃
+┃ This is a minimal installation of Kali Linux, you likely
+┃ want to install supplementary tools. Learn how:
+┃ ⇒ https://www.kali.org/docs/troubleshooting/common-minimum-setup/
+┃
+┗━(Run: “touch ~/.hushlogin” to hide this message)
+┌──(Madhu㉿Madhupriya)-[~]
+└─$ curl -s https://jsonplaceholder.typicode.com/users/1 | python3 -m json.tool
+{
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "Sincere@april.biz",
+    "address": {
+        "street": "Kulas Light",
+        "suite": "Apt. 556",
+        "city": "Gwenborough",
+        "zipcode": "92998-3874",
+        "geo": {
+            "lat": "-37.3159",
+            "lng": "81.1496"
+        }
+    },
+    "phone": "1-770-736-8031 x56442",
+    "website": "hildegard.org",
+    "company": {
+        "name": "Romaguera-Crona",
+        "catchPhrase": "Multi-layered client-server neural-net",
+        "bs": "harness real-time e-markets"
+    }
+}
+
+┌──(Madhu㉿Madhupriya)-[~]
+└─$ curl -s https://jsonplaceholder.typicode.com/users/3 | python3 -m json.tool
+curl -s https://jsonplaceholder.typicode.com/users/7 | python3 -m json.tool
+{
+    "id": 3,
+    "name": "Clementine Bauch",
+    "username": "Samantha",
+    "email": "Nathan@yesenia.net",
+    "address": {
+        "street": "Douglas Extension",
+        "suite": "Suite 847",
+        "city": "McKenziehaven",
+        "zipcode": "59590-4157",
+        "geo": {
+            "lat": "-68.6102",
+            "lng": "-47.0653"
+        }
+    },
+    "phone": "1-463-123-4447",
+    "website": "ramiro.info",
+    "company": {
+        "name": "Romaguera-Jacobson",
+        "catchPhrase": "Face to face bifurcated interface",
+        "bs": "e-enable strategic applications"
+    }
+}
+{
+    "id": 7,
+    "name": "Kurtis Weissnat",
+    "username": "Elwyn.Skiles",
+    "email": "Telly.Hoeger@billy.biz",
+    "address": {
+        "street": "Rex Trail",
+        "suite": "Suite 280",
+        "city": "Howemouth",
+        "zipcode": "58804-1099",
+        "geo": {
+            "lat": "24.8918",
+            "lng": "21.8984"
+        }
+    },
+    "phone": "210.067.6132",
+    "website": "elvis.io",
+    "company": {
+        "name": "Johns Group",
+        "catchPhrase": "Configurable multimedia task-force",
+        "bs": "generate enterprise e-tailers"
+    }
+}
+
+┌──(Madhu㉿Madhupriya)-[~]
+└─$ for i in {1..10}; do curl -s -o /dev/null -w "Request $i: HTTP %{http_code}\n" https://jsonplaceholder.typicode.com/users/1; done
+Request 1: HTTP 200
+Request 2: HTTP 200
+Request 3: HTTP 200
+Request 4: HTTP 200
+Request 5: HTTP 200
+Request 6: HTTP 200
+Request 7: HTTP 200
+Request 8: HTTP 200
+Request 9: HTTP 200
+Request 10: HTTP 200
+
+┌──(Madhu㉿Madhupriya)-[~]
+└─$ curl -s https://jsonplaceholder.typicode.com/posts/-1
+curl -s https://jsonplaceholder.typicode.com/posts/999999999
+{}{}
+┌──(Madhu㉿Madhupriya)-[~]
+└─$ curl -s -X POST https://jsonplaceholder.typicode.com/posts \
+-H "Content-Type: application/json" \
+-d '{"title":"test","isAdmin":true,"role":"administrator"}' \
+| python3 -m json.tool
+{
+    "title": "test",
+    "isAdmin": true,
+    "role": "administrator",
+    "id": 101
+}
+
+┌──(Madhu㉿Madhupriya)-[~]
+└─$ curl -I https://jsonplaceholder.typicode.com
+HTTP/2 200
+date: Sun, 05 Jul 2026 15:49:30 GMT
+content-type: text/html; charset=UTF-8
+access-control-allow-credentials: true
+cache-control: public, max-age=43200
+cf-cache-status: HIT
+last-modified: Sat, 04 Jul 2026 19:13:28 GMT
+nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+report-to: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=nfr7WWvjZTn8b4tuIrVfJd7Xy3OQsabMectiElEO3iY%3D\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\u0026ts=1783201756"}],"max_age":3600}
+reporting-endpoints: heroku-nel="https://nel.heroku.com/reports?s=nfr7WWvjZTn8b4tuIrVfJd7Xy3OQsabMectiElEO3iY%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1783201756"
+server: cloudflare
+vary: Origin, Accept-Encoding
+via: 2.0 heroku-router
+x-powered-by: Express
+x-ratelimit-limit: 1000
+x-ratelimit-remaining: 999
+x-ratelimit-reset: 1783201773
+age: 1923
+cf-ray: a167851ee8337ab9-MAA
+alt-svc: h3=":443"; ma=86400
+
+
+┌──(Madhu㉿Madhupriya)-[~]
+└─$
